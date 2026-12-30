@@ -1,24 +1,29 @@
-import type { HeroBanner, Product } from '../types/store';
+import type { HeroBanner, Product, SiteContent } from '../types/store';
 
 export const STORAGE_KEY = 'acc_storefront_v1';
-export const HERO_STORAGE_KEY = 'acc_storefront_hero_v1';
+export const CONTENT_STORAGE_KEY = 'acc_storefront_content_v1';
 export const MAX_TOP_5 = 5;
+export const DEFAULT_ADMIN_PIN = '1313';
+export const MAX_UPLOAD_BYTES = 1_500_000;
 
 export const SHOP = {
   name: 'Amritsar Cricket Club',
   shortName: 'ACC',
   studio: 'Callvex Studio',
-  packageNote: 'Package ₹3,000',
-  phoneDisplay: '090691 91313',
+  packageNote: '3-day delivery · ₹3,000 package',
+  phoneDisplay: '09069191313',
+  phoneFormatted: '090691 91313',
   phoneRaw: '919069191313',
+  telHref: 'tel:09069191313',
   address:
-    '13, Grand Trunk Rd, near Alpha One Mall, Rana Garden Colony, Maqbool Pura, Amritsar, Punjab 143006',
+    '13, Grand Trunk Rd, near Alpha One Mall, Rana Garden Colony, Maqbool Pura, Amritsar, Amritsar Cantt., Punjab 143006',
   city: 'Maqbool Pura, Amritsar',
-  hours: 'Mon–Sun: 10:00 AM – 9:30 PM',
+  hours: 'Monday to Sunday, 10:00 AM – 9:30 PM',
+  hoursShort: 'Mon–Sun: 10 AM – 9:30 PM',
   mapsQuery:
-    'https://www.google.com/maps/dir/?api=1&destination=Amritsar+Cricket+Club+Amritsar+Punjab',
+    'https://www.google.com/maps/dir/?api=1&destination=13+Grand+Trunk+Rd+Maqbool+Pura+Amritsar+Punjab+143006',
   mapsEmbed:
-    'https://www.google.com/maps?q=Maqbool+Pura+Amritsar+Punjab+143006&output=embed',
+    'https://www.google.com/maps?q=Maqbool+Pura+Amritsar+Cantt+Punjab+143006&output=embed',
   instagramHandle: '@amritsar_cricket_club',
   instagramUrl: 'https://www.instagram.com/amritsar_cricket_club?fqnt=enJ6OGZseDZya3Jk',
 } as const;
@@ -41,9 +46,98 @@ export const IMAGE_PRESETS = [
   { label: 'Pro Shop Table Set', src: IMAGES.hero },
 ] as const;
 
+export const GALLERY_PHOTOS = [
+  {
+    id: 'gal-1',
+    src: IMAGES.hero,
+    title: 'Match-Ready Timber Bench',
+    caption: 'Hand-selected Kashmir willow bat, stitched match ball, and pro batting gloves.',
+    category: 'Pro Shop',
+  },
+  {
+    id: 'gal-2',
+    src: IMAGES.bat,
+    title: 'Kashmir Willow Players Edition',
+    caption: 'Straight grain profile with thick curved edges and oiled cane handle.',
+    category: 'Bats',
+  },
+  {
+    id: 'gal-3',
+    src: IMAGES.gloves,
+    title: 'Split-Finger Batting Gloves',
+    caption: 'Breathable perforated leather palms with high-density knuckle padding.',
+    category: 'Gloves',
+  },
+  {
+    id: 'gal-4',
+    src: IMAGES.pads,
+    title: 'Lightweight Leg Guards',
+    caption: 'Sculpted three-piece knee roll with reinforced brass strap hardware.',
+    category: 'Pads',
+  },
+  {
+    id: 'gal-5',
+    src: IMAGES.helmet,
+    title: 'Titanium Grille Helmet',
+    caption: 'Matte impact-absorbing shell with adjustable micro-dial fit system.',
+    category: 'Helmets',
+  },
+  {
+    id: 'gal-6',
+    src: IMAGES.kitBag,
+    title: 'Wheeled Kit Bag & Match Balls',
+    caption: 'Rugged duffle with padded bat sleeve, red leather balls, and replacement grips.',
+    category: 'Accessories',
+  },
+] as const;
+
+export const STOCKED_BRANDS = [
+  { name: 'SS', note: 'Willow Bats & Kits' },
+  { name: 'SG', note: 'Gloves, Balls & Gear' },
+  { name: 'MRF', note: 'Bats & Leg Guards' },
+  { name: 'Kookaburra', note: 'Kit Bags & Balls' },
+  { name: 'Shrey', note: 'Titanium Helmets' },
+] as const;
+
 export const DEFAULT_HERO_BANNER: HeroBanner = {
   headline: 'Match-Ready Gear for Amritsar Cricketers',
   offer: 'Flat 10% off on Full Kit Combos · Walk-in Bat Knocking',
+};
+
+export const DEFAULT_SITE_CONTENT: SiteContent = {
+  hero: DEFAULT_HERO_BANNER,
+  about: {
+    heading: 'About Amritsar Cricket Club',
+    body: 'Located right off Grand Trunk Road near Alpha One Mall in Maqbool Pura, Amritsar Cricket Club (ACC) supplies match-ready cricket bats, protective gear, and complete kit bags for club players, academies, and weekend cricketers across Amritsar Cantt. and Punjab. Every bat is checked for balance, grain, and sweet-spot ping before it reaches your hands.',
+    callout: 'Walk in any day from 10:00 AM to 9:30 PM for complimentary bat inspection, grip fitting, and genuine in-store pricing.',
+  },
+  offers: {
+    heading: 'Special Offers',
+    subheading: 'In-store value deals available daily on Grand Trunk Road.',
+    items: [
+      {
+        id: 'offer-1',
+        title: 'Full Kit Combo Savings',
+        highlight: 'Flat 10% Off',
+        description: 'Pair any willow bat with gloves, pads, helmet, and a wheeled kit bag for instant combo pricing.',
+        enquiryText: 'Sat Sri Akal Ji! I want to enquire about the Flat 10% Off Full Kit Combo offer.',
+      },
+      {
+        id: 'offer-2',
+        title: 'Bat Knocking & Oiling',
+        highlight: 'Walk-in Service',
+        description: 'Pick up a new Kashmir or English willow bat and get grip fitting, oiling, and knocking guidance in store.',
+        enquiryText: 'Sat Sri Akal Ji! I want to ask about walk-in bat knocking and oiling service.',
+      },
+      {
+        id: 'offer-3',
+        title: 'Team & Academy Orders',
+        highlight: 'Bulk Rates',
+        description: 'Equipping a local tournament squad or school team? Get special bundled rates on match balls and kits.',
+        enquiryText: 'Sat Sri Akal Ji! I need bulk pricing for a cricket team / academy order.',
+      },
+    ],
+  },
 };
 
 export const INITIAL_PRODUCTS: Product[] = [

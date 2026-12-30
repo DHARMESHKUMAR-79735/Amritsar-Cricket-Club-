@@ -10,7 +10,9 @@ import {
   nextSlideIndex,
   prevSlideIndex,
   toggleProductTop5,
+  validateImageUploadFile,
   validateProductInput,
+  verifyAdminPin,
 } from './store';
 
 test('formatInr formats Indian rupee prices correctly', () => {
@@ -70,20 +72,32 @@ test('validateProductInput rejects missing name and non-positive prices', () => 
   assert.equal(ok.product?.priceInr, 5999);
 });
 
-test('isValidImageUrl allows root-relative assets and http/https URLs only', () => {
+test('isValidImageUrl allows root-relative assets, http/https URLs, and safe base64 images', () => {
   assert.equal(isValidImageUrl('/src/assets/images/test.jpg'), true);
   assert.equal(isValidImageUrl('https://example.com/bat.jpg'), true);
+  assert.equal(isValidImageUrl('data:image/png;base64,iVBORw0KGgo='), true);
   assert.equal(isValidImageUrl('javascript:alert(1)'), false);
+  assert.equal(isValidImageUrl('data:text/html;base64,PHNjcmlwdD4='), false);
   assert.equal(isValidImageUrl(''), false);
 });
 
+test('validateImageUploadFile checks MIME type and max upload size', () => {
+  assert.equal(validateImageUploadFile({ type: 'image/jpeg', size: 500_000 }), null);
+  assert.ok(validateImageUploadFile({ type: 'application/pdf', size: 1000 }));
+  assert.ok(validateImageUploadFile({ type: 'image/png', size: 2_000_000 }));
+});
+
+test('verifyAdminPin validates PIN accurately', () => {
+  assert.equal(verifyAdminPin('1313'), true);
+  assert.equal(verifyAdminPin(' 1313 '), true);
+  assert.equal(verifyAdminPin('0000'), false);
+});
+
 test('toggleProductTop5 enforces 5-item cap cleanly', () => {
-  // INITIAL_PRODUCTS already has 5 featured + 1 unfeatured (acc-2)
   const blocked = toggleProductTop5(INITIAL_PRODUCTS, 'acc-2');
   assert.ok(blocked.warning);
   assert.equal(blocked.products.find((p) => p.id === 'acc-2')?.isTop5, false);
 
-  // Removing one makes room for another
   const removed = toggleProductTop5(INITIAL_PRODUCTS, 'bat-1');
   assert.equal(removed.warning, undefined);
   assert.equal(removed.products.find((p) => p.id === 'bat-1')?.isTop5, false);

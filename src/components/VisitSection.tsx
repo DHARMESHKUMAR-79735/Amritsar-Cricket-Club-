@@ -8,7 +8,7 @@ export const VisitSection: React.FC = () => {
     <section
       id="visit"
       aria-labelledby="visit-heading"
-      className="grid items-stretch gap-6 rounded-2xl border border-[#22302C] bg-[#131C1A] p-6 sm:p-8 lg:grid-cols-2"
+      className="scroll-mt-20 grid items-stretch gap-6 rounded-2xl border border-[#22302C] bg-[#131C1A] p-6 sm:p-8 lg:grid-cols-2"
     >
       <div className="flex flex-col justify-between gap-6">
         <div>
@@ -54,8 +54,8 @@ export const VisitSection: React.FC = () => {
               <div>
                 <dt className="font-medium text-[#F4F2EC]">Phone & WhatsApp</dt>
                 <dd className="mt-0.5 tabular-nums text-[#D6DBD8]">
-                  <a href={`tel:${SHOP.phoneRaw}`} className="hover:text-[#34D399]">
-                    {SHOP.phoneDisplay}
+                  <a href={SHOP.telHref} className="hover:text-[#34D399]">
+                    {SHOP.phoneFormatted}
                   </a>
                 </dd>
               </div>

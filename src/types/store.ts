@@ -27,9 +27,30 @@ export interface HeroBanner {
   offer: string;
 }
 
-export interface StorefrontState {
-  heroBanner: HeroBanner;
-  products: Product[];
+export interface AboutContent {
+  heading: string;
+  body: string;
+  callout: string;
+}
+
+export interface OfferItem {
+  id: string;
+  title: string;
+  highlight: string;
+  description: string;
+  enquiryText: string;
+}
+
+export interface OffersContent {
+  heading: string;
+  subheading: string;
+  items: OfferItem[];
+}
+
+export interface SiteContent {
+  hero: HeroBanner;
+  about: AboutContent;
+  offers: OffersContent;
 }
 
 export interface NewProductInput {

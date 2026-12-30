@@ -1,11 +1,13 @@
-import { MAX_TOP_5, SHOP, IMAGES } from '../data/catalog';
+import { DEFAULT_ADMIN_PIN, IMAGES, MAX_TOP_5, MAX_UPLOAD_BYTES, SHOP } from '../data/catalog';
 import type { CategoryFilter, NewProductInput, Product, ProductSlide } from '../types/store';
 
 export function buildWhatsAppLink(text: string): string {
   return `https://wa.me/${SHOP.phoneRaw}?text=${encodeURIComponent(text)}`;
 }
 
-export function buildProductEnquiryLink(product: Pick<Product, 'name' | 'brand' | 'priceInr'>): string {
+export function buildProductEnquiryLink(
+  product: Pick<Product, 'name' | 'brand' | 'priceInr'>
+): string {
   return buildWhatsAppLink(
     `Sat Sri Akal Ji! Enquiry for ${product.name} (${product.brand}, ${formatInr(product.priceInr)}) at ${SHOP.name}.`
   );
@@ -61,12 +63,27 @@ export function isValidImageUrl(url: string): boolean {
   const trimmed = url.trim();
   if (!trimmed) return false;
   if (trimmed.startsWith('/')) return true;
+  if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) return true;
   try {
     const parsed = new URL(trimmed);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
   } catch {
     return false;
   }
+}
+
+export function verifyAdminPin(enteredPin: string, expectedPin = DEFAULT_ADMIN_PIN): boolean {
+  return enteredPin.trim() === expectedPin;
+}
+
+export function validateImageUploadFile(file: { type: string; size: number }): string | null {
+  if (!file.type.startsWith('image/')) {
+    return 'Please select an image file (JPG, PNG, or WebP).';
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    return 'Image is larger than 1.5 MB. Please choose a smaller photo.';
+  }
+  return null;
 }
 
 export interface ProductValidationResult {
@@ -95,7 +112,7 @@ export function validateProductInput(input: NewProductInput): ProductValidationR
 
   const chosenImage = input.imageUrl?.trim() || IMAGES.bat;
   if (!isValidImageUrl(chosenImage)) {
-    return { valid: false, error: 'Provide a valid image URL or pick a studio preset.' };
+    return { valid: false, error: 'Provide a valid image URL, upload an image, or pick a preset.' };
   }
 
   return {

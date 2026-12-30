@@ -147,11 +147,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({ product, onClose }) 
               <span>WhatsApp Enquiry</span>
             </a>
             <a
-              href={`tel:${SHOP.phoneRaw}`}
+              href={SHOP.telHref}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[#2A3B36] px-4 py-2.5 text-sm font-medium text-[#E5EAE7] transition-colors hover:border-[#E5B95C]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>{SHOP.phoneDisplay}</span>
+              <span>{SHOP.phoneFormatted}</span>
             </a>
           </div>
         </div>

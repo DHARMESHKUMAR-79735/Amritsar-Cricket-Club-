@@ -1,25 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MessageCircle, Search, X } from 'lucide-react';
+import { AboutSection } from './components/AboutSection';
 import { AdminDashboard } from './components/AdminDashboard';
+import { BrandsShowcase } from './components/BrandsShowcase';
 import { ClubHighlights } from './components/ClubHighlights';
 import { CustomerReviews } from './components/CustomerReviews';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Header } from './components/Header';
+import { InstagramSection } from './components/InstagramSection';
 import { IntroSplash } from './components/IntroSplash';
+import { PhotoGallery } from './components/PhotoGallery';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
 import { SafeImage } from './components/SafeImage';
+import { SpecialOffers } from './components/SpecialOffers';
 import { VisitSection } from './components/VisitSection';
 import {
-  DEFAULT_HERO_BANNER,
-  HERO_STORAGE_KEY,
+  CONTENT_STORAGE_KEY,
+  DEFAULT_SITE_CONTENT,
   IMAGES,
   INITIAL_PRODUCTS,
   SHOP,
   STORAGE_KEY,
 } from './data/catalog';
 import { CATEGORY_FILTERS } from './types/store';
-import type { CategoryFilter, HeroBanner, Product } from './types/store';
+import type { CategoryFilter, Product, SiteContent } from './types/store';
 import {
   buildWhatsAppLink,
   filterProducts,
@@ -42,19 +47,56 @@ function loadProducts(): Product[] {
   return INITIAL_PRODUCTS;
 }
 
-function loadHeroBanner(): HeroBanner {
+function loadSiteContent(): SiteContent {
   try {
-    const saved = localStorage.getItem(HERO_STORAGE_KEY);
+    const saved = localStorage.getItem(CONTENT_STORAGE_KEY);
     if (saved) {
-      const parsed = JSON.parse(saved) as Partial<HeroBanner>;
-      if (parsed && typeof parsed.headline === 'string' && typeof parsed.offer === 'string') {
-        return { headline: parsed.headline, offer: parsed.offer };
-      }
+      const parsed = JSON.parse(saved) as Partial<SiteContent>;
+      return {
+        hero: {
+          headline:
+            typeof parsed.hero?.headline === 'string'
+              ? parsed.hero.headline
+              : DEFAULT_SITE_CONTENT.hero.headline,
+          offer:
+            typeof parsed.hero?.offer === 'string'
+              ? parsed.hero.offer
+              : DEFAULT_SITE_CONTENT.hero.offer,
+        },
+        about: {
+          heading:
+            typeof parsed.about?.heading === 'string'
+              ? parsed.about.heading
+              : DEFAULT_SITE_CONTENT.about.heading,
+          body:
+            typeof parsed.about?.body === 'string'
+              ? parsed.about.body
+              : DEFAULT_SITE_CONTENT.about.body,
+          callout:
+            typeof parsed.about?.callout === 'string'
+              ? parsed.about.callout
+              : DEFAULT_SITE_CONTENT.about.callout,
+        },
+        offers: {
+          heading:
+            typeof parsed.offers?.heading === 'string'
+              ? parsed.offers.heading
+              : DEFAULT_SITE_CONTENT.offers.heading,
+          subheading:
+            typeof parsed.offers?.subheading === 'string'
+              ? parsed.offers.subheading
+              : DEFAULT_SITE_CONTENT.offers.subheading,
+          items:
+            Array.isArray(parsed.offers?.items) && parsed.offers.items.length > 0
+              ? parsed.offers.items
+              : DEFAULT_SITE_CONTENT.offers.items,
+        },
+      };
     }
   } catch {
     // Ignore storage read errors
   }
-  return DEFAULT_HERO_BANNER;
+  return DEFAULT_SITE_CONTENT;
 }
 
 function shouldSkipIntro(): boolean {
@@ -68,12 +110,12 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
-  const [heroBanner, setHeroBanner] = useState<HeroBanner>(loadHeroBanner);
+  const [siteContent, setSiteContent] = useState<SiteContent>(loadSiteContent);
   const [products, setProducts] = useState<Product[]>(loadProducts);
 
   useEffect(() => {
     if (!showIntro) return;
-    const timer = window.setTimeout(() => setShowIntro(false), 1800);
+    const timer = window.setTimeout(() => setShowIntro(false), 2400);
     return () => window.clearTimeout(timer);
   }, [showIntro]);
 
@@ -87,11 +129,11 @@ export default function App() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(HERO_STORAGE_KEY, JSON.stringify(heroBanner));
+      localStorage.setItem(CONTENT_STORAGE_KEY, JSON.stringify(siteContent));
     } catch {
       // Ignore quota errors
     }
-  }, [heroBanner]);
+  }, [siteContent]);
 
   const top5 = useMemo(() => getTopFiveProducts(products), [products]);
   const filteredProducts = useMemo(
@@ -111,6 +153,12 @@ export default function App() {
     });
   };
 
+  const handleSelectBrand = (brandName: string) => {
+    setActiveCategory('All');
+    setSearchQuery(brandName);
+    document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const handleAddProduct = (input: Omit<Product, 'id' | 'isTop5'>) => {
     setProducts((prev) => {
       const currentTopCount = prev.filter((p) => p.isTop5).length;
@@ -123,16 +171,17 @@ export default function App() {
     });
   };
 
+  const handleUpdateProduct = (id: string, patch: Partial<Omit<Product, 'id'>>) => {
+    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...patch } : p)));
+    setSelectedProduct((prev) => (prev?.id === id ? { ...prev, ...patch } : prev));
+  };
+
   const handleToggleTop5 = (id: string): string | undefined => {
     const result = toggleProductTop5(products, id);
     if (!result.warning) {
       setProducts(result.products);
     }
     return result.warning;
-  };
-
-  const handleUpdatePrice = (id: string, priceInr: number) => {
-    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, priceInr } : p)));
   };
 
   const handleDeleteProduct = (id: string) => {
@@ -142,7 +191,7 @@ export default function App() {
 
   const handleResetCatalog = () => {
     setProducts(INITIAL_PRODUCTS);
-    setHeroBanner(DEFAULT_HERO_BANNER);
+    setSiteContent(DEFAULT_SITE_CONTENT);
   };
 
   return (
@@ -151,7 +200,11 @@ export default function App() {
 
       <Header adminOpen={adminOpen} onToggleAdmin={handleToggleAdmin} />
 
-      <main className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:px-6 lg:space-y-20 lg:px-8 lg:py-12">
+      <main
+        className={`mx-auto max-w-7xl space-y-16 px-4 py-8 transition-opacity duration-500 sm:px-6 lg:space-y-20 lg:px-8 lg:py-12 ${
+          showIntro ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
         {/* Hero Section */}
         <section
           aria-labelledby="hero-heading"
@@ -159,13 +212,13 @@ export default function App() {
         >
           <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-6 lg:p-12">
             <p className="text-xs font-semibold tracking-wide text-[#E5B95C]">
-              {heroBanner.offer}
+              {siteContent.hero.offer}
             </p>
             <h1
               id="hero-heading"
               className="mt-4 max-w-xl font-display text-[clamp(2.25rem,4vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-[#F4F2EC] [text-wrap:balance]"
             >
-              {heroBanner.headline}
+              {siteContent.hero.headline}
             </h1>
             <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#A9B4B0] sm:text-base">
               {SHOP.address}
@@ -203,7 +256,7 @@ export default function App() {
                 >
                   Follow {SHOP.instagramHandle}
                 </a>
-                <span className="text-[#3F4E49]" aria-hidden="true">
+                <span className="hidden text-[#3F4E49] sm:inline" aria-hidden="true">
                   ·
                 </span>
                 <a
@@ -232,15 +285,15 @@ export default function App() {
           </div>
         </section>
 
-        {/* Admin Dashboard (opened from header) */}
+        {/* Admin Dashboard (opened from header, PIN-protected) */}
         {adminOpen && (
           <AdminDashboard
-            heroBanner={heroBanner}
+            siteContent={siteContent}
             products={products}
-            onUpdateHero={setHeroBanner}
+            onUpdateSiteContent={setSiteContent}
             onAddProduct={handleAddProduct}
+            onUpdateProduct={handleUpdateProduct}
             onToggleTop5={handleToggleTop5}
-            onUpdatePrice={handleUpdatePrice}
             onDeleteProduct={handleDeleteProduct}
             onResetCatalog={handleResetCatalog}
             onClose={() => setAdminOpen(false)}
@@ -248,7 +301,7 @@ export default function App() {
         )}
 
         {/* Top 5 Picks — all 5 visible together with 3s auto-rotate */}
-        <section id="top-picks" aria-labelledby="top-picks-heading">
+        <section id="top-picks" aria-labelledby="top-picks-heading" className="scroll-mt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-[#1E2926] pb-4">
             <div>
               <h2
@@ -291,8 +344,11 @@ export default function App() {
           )}
         </section>
 
+        {/* Available Brands Showcase */}
+        <BrandsShowcase onSelectBrand={handleSelectBrand} />
+
         {/* Equipment Galleries */}
-        <section id="catalog" aria-labelledby="catalog-heading">
+        <section id="catalog" aria-labelledby="catalog-heading" className="scroll-mt-20">
           <div className="mb-6 flex flex-col gap-4 border-b border-[#1E2926] pb-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h2
@@ -305,6 +361,7 @@ export default function App() {
                 <span className="tabular-nums">{filteredProducts.length}</span>{' '}
                 {filteredProducts.length === 1 ? 'item' : 'items'} shown
                 {activeCategory !== 'All' && ` in ${activeCategory}`}
+                {searchQuery.trim() && ` matching “${searchQuery.trim()}”`}
               </p>
             </div>
 
@@ -340,7 +397,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label="Filter equipment by category"
-                className="flex flex-wrap items-center gap-1 rounded-lg bg-[#131C1A] p-1 border border-[#22302C]"
+                className="flex flex-wrap items-center gap-1 rounded-lg border border-[#22302C] bg-[#131C1A] p-1"
               >
                 {CATEGORY_FILTERS.map((cat) => (
                   <button
@@ -393,8 +450,20 @@ export default function App() {
           )}
         </section>
 
+        {/* Special Offers */}
+        <SpecialOffers offers={siteContent.offers} />
+
+        {/* About The Cricket Club */}
+        <AboutSection about={siteContent.about} />
+
         {/* Why Choose Us Highlights */}
         <ClubHighlights />
+
+        {/* Premium Photo Gallery with Lightbox */}
+        <PhotoGallery />
+
+        {/* Instagram Feed Integration */}
+        <InstagramSection />
 
         {/* Verified Google Reviews */}
         <CustomerReviews />
@@ -404,14 +473,19 @@ export default function App() {
       </main>
 
       <footer className="mt-16 border-t border-[#1E2926] pt-6 pb-28 sm:pb-12">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-[#8A9894] sm:flex-row sm:px-6 lg:px-8">
-          <p>
-            {SHOP.name}
-            <span className="mx-2 text-[#3F4E49]" aria-hidden="true">
-              ·
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 text-xs text-[#8A9894] sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex h-6 w-6 items-center justify-center rounded border border-[#E5B95C]/40 bg-[#111917] font-display text-[10px] font-bold text-[#E5B95C]">
+              {SHOP.shortName}
             </span>
-            {SHOP.city}
-          </p>
+            <p>
+              {SHOP.name}
+              <span className="mx-2 text-[#3F4E49]" aria-hidden="true">
+                ·
+              </span>
+              {SHOP.city}
+            </p>
+          </div>
           <p>
             Built by {SHOP.studio}
             <span className="mx-2 text-[#3F4E49]" aria-hidden="true">

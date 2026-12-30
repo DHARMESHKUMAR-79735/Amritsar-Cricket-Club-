@@ -44,16 +44,16 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
             Equipment
           </a>
           <a
+            href="#gallery"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
+          >
+            Gallery
+          </a>
+          <a
             href="#reviews"
             className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
           >
             Reviews
-          </a>
-          <a
-            href="#visit"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
-          >
-            Visit Shop
           </a>
           <button
             type="button"
@@ -70,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
         {/* Zone 3: Single primary action */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <a
-            href={`tel:${SHOP.phoneRaw}`}
+            href={SHOP.telHref}
             className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#061A14] whitespace-nowrap transition-colors hover:bg-[#34D399] sm:gap-2 sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399]"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -112,6 +112,27 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
               className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
             >
               Equipment
+            </a>
+            <a
+              href="#offers"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
+            >
+              Special Offers
+            </a>
+            <a
+              href="#about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
+            >
+              About Club
+            </a>
+            <a
+              href="#gallery"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
+            >
+              Photo Gallery
             </a>
             <a
               href="#reviews"
