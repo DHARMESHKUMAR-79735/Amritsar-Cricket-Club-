@@ -35,7 +35,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ about }) => {
           </p>
           <p className="flex items-center gap-2">
             <MapPin className="h-3.5 w-3.5 shrink-0 text-[#E5B95C]" aria-hidden="true" />
-            <span>Maqbool Pura, Amritsar Cantt.</span>
+            <span>Maqbool Pura, Amritsar, Punjab 143006</span>
           </p>
           <p className="flex items-center gap-2">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#34D399]" aria-hidden="true" />

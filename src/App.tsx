@@ -486,12 +486,14 @@ export default function App() {
               {SHOP.city}
             </p>
           </div>
-          <p>
-            Built by {SHOP.studio}
+          <p className="text-center sm:text-right">
+            <a href={SHOP.telHref} className="tabular-nums hover:text-[#34D399]">
+              {SHOP.phoneDisplay}
+            </a>
             <span className="mx-2 text-[#3F4E49]" aria-hidden="true">
               ·
             </span>
-            {SHOP.packageNote}
+            {SHOP.hours}
           </p>
         </div>
       </footer>

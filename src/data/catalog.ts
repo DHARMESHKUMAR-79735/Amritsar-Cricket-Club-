@@ -9,21 +9,19 @@ export const MAX_UPLOAD_BYTES = 1_500_000;
 export const SHOP = {
   name: 'Amritsar Cricket Club',
   shortName: 'ACC',
-  studio: 'Callvex Studio',
-  packageNote: '3-day delivery · ₹3,000 package',
   phoneDisplay: '09069191313',
-  phoneFormatted: '090691 91313',
+  phoneFormatted: '09069191313',
   phoneRaw: '919069191313',
   telHref: 'tel:09069191313',
   address:
-    '13, Grand Trunk Rd, near Alpha One Mall, Rana Garden Colony, Maqbool Pura, Amritsar, Amritsar Cantt., Punjab 143006',
+    '13, Grand Trunk Rd, near Alpha One Mall, Rana Garden Colony, Maqbool Pura, Amritsar, Punjab 143006',
   city: 'Maqbool Pura, Amritsar',
-  hours: 'Monday to Sunday, 10:00 AM – 9:30 PM',
-  hoursShort: 'Mon–Sun: 10 AM – 9:30 PM',
+  hours: 'Mon-Sun 10:00 AM - 9:30 PM',
+  hoursShort: 'Mon-Sun 10:00 AM - 9:30 PM',
   mapsQuery:
     'https://www.google.com/maps/dir/?api=1&destination=13+Grand+Trunk+Rd+Maqbool+Pura+Amritsar+Punjab+143006',
   mapsEmbed:
-    'https://www.google.com/maps?q=Maqbool+Pura+Amritsar+Cantt+Punjab+143006&output=embed',
+    'https://www.google.com/maps?q=13+Grand+Trunk+Rd+Maqbool+Pura+Amritsar+Punjab+143006&output=embed',
   instagramHandle: '@amritsar_cricket_club',
   instagramUrl: 'https://www.instagram.com/amritsar_cricket_club?fqnt=enJ6OGZseDZya3Jk',
 } as const;
@@ -108,7 +106,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: DEFAULT_HERO_BANNER,
   about: {
     heading: 'About Amritsar Cricket Club',
-    body: 'Located right off Grand Trunk Road near Alpha One Mall in Maqbool Pura, Amritsar Cricket Club (ACC) supplies match-ready cricket bats, protective gear, and complete kit bags for club players, academies, and weekend cricketers across Amritsar Cantt. and Punjab. Every bat is checked for balance, grain, and sweet-spot ping before it reaches your hands.',
+    body: 'Located right off Grand Trunk Road near Alpha One Mall in Maqbool Pura, Amritsar Cricket Club (ACC) supplies match-ready cricket bats, protective gear, and complete kit bags for club players, academies, and weekend cricketers across Amritsar and Punjab. Every bat is checked for balance, grain, and sweet-spot ping before it reaches your hands.',
     callout: 'Walk in any day from 10:00 AM to 9:30 PM for complimentary bat inspection, grip fitting, and genuine in-store pricing.',
   },
   offers: {
