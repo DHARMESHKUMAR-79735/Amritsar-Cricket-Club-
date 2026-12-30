@@ -24,7 +24,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ visible, onDismiss }) 
       role="dialog"
       aria-modal="true"
       aria-label="Welcome greeting"
-      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0B1110] px-6 text-center"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[var(--acc-bg)] px-6 text-center text-[var(--acc-text)]"
     >
       <div className="relative flex flex-col items-center">
         <div className="animate-acc-ball-bounce">
@@ -33,43 +33,48 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ visible, onDismiss }) 
           </div>
         </div>
         <div
-          className="mt-2 h-1.5 w-14 rounded-full bg-black/50 blur-[2px]"
+          className="mt-2 h-1.5 w-14 rounded-full bg-black/40 blur-[2px]"
           aria-hidden="true"
         />
       </div>
 
       <p
-        className="animate-acc-fade-up mt-7 font-display text-3xl font-bold tracking-tight text-[#E5B95C] sm:text-5xl"
+        className="animate-acc-fade-up mt-7 font-display text-3xl font-bold tracking-tight text-[var(--acc-accent)] sm:text-5xl"
         style={{ animationDelay: '120ms' }}
       >
         Sat Sri Akal Ji
       </p>
 
       <p
-        className="animate-acc-fade-up mt-2.5 text-sm font-medium text-[#D6DBD8] sm:text-base"
+        className="animate-acc-fade-up mt-2.5 text-sm font-medium text-[var(--acc-text)] sm:text-base"
         style={{ animationDelay: '260ms' }}
       >
         Welcome to {SHOP.name}
       </p>
 
       <p
-        className="animate-acc-fade-up mt-1 text-xs text-[#8A9894]"
+        className="animate-acc-fade-up mt-1 text-xs text-[var(--acc-muted)]"
         style={{ animationDelay: '360ms' }}
       >
         {SHOP.city} · {SHOP.hoursShort}
       </p>
 
       <div
-        className="mt-7 h-1 w-44 overflow-hidden rounded-full bg-[#1B2623]"
+        className="mt-7 h-1 w-44 overflow-hidden rounded-full bg-[var(--acc-border)]"
         aria-hidden="true"
       >
-        <div className="animate-acc-loader-sweep h-full w-full rounded-full bg-gradient-to-r from-[#10B981] to-[#E5B95C]" />
+        <div
+          className="animate-acc-loader-sweep h-full w-full rounded-full"
+          style={{
+            backgroundImage: 'linear-gradient(to right, var(--acc-primary), var(--acc-accent))',
+          }}
+        />
       </div>
 
       <button
         type="button"
         onClick={onDismiss}
-        className="mt-7 cursor-pointer rounded-lg border border-[#2A3834] px-5 py-2 text-xs font-semibold text-[#D6DBD8] transition-colors hover:border-[#10B981] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+        className="mt-7 cursor-pointer rounded-lg border border-[var(--acc-border-hover)] px-5 py-2 text-xs font-semibold text-[var(--acc-text)] transition-colors hover:border-[var(--acc-primary)] hover:text-[var(--acc-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)]"
       >
         Enter Store
       </button>

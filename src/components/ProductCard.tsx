@@ -38,14 +38,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     <article
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#22302C] bg-[#131C1A] transition-transform duration-200 ease-out hover:-translate-y-0.5 hover:border-[#324742]"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--acc-border)] bg-[var(--acc-card)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-[var(--acc-border-hover)]"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#0D1412]">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--acc-card-alt)]">
         <button
           type="button"
           onClick={() => onInspect(product)}
           aria-label={`View details for ${product.name}`}
-          className="relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#10B981]"
+          className="relative block h-full w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--acc-primary)]"
         >
           {slides.map((slide, i) => (
             <div
@@ -81,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                   setSlideIdx(i);
                 }}
                 className={`h-1 flex-1 cursor-pointer rounded-full transition-colors ${
-                  i === safeIdx ? 'bg-[#E5B95C]' : 'bg-white/30 hover:bg-white/55'
+                  i === safeIdx ? 'bg-[var(--acc-accent)]' : 'bg-white/35 hover:bg-white/60'
                 }`}
               />
             ))}
@@ -91,28 +91,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       <div className={`flex min-w-0 flex-1 flex-col justify-between ${compact ? 'p-4 pb-5' : 'p-5 pb-6'}`}>
         <div className="min-w-0">
-          <p className="text-xs font-medium text-[#9AA6A2]">
+          <p className="text-xs font-medium text-[var(--acc-muted)]">
             {product.brand}
-            <span className="mx-1.5 text-[#4B5B56]" aria-hidden="true">
+            <span className="mx-1.5 text-[var(--acc-subtle)]" aria-hidden="true">
               ·
             </span>
             {product.category}
           </p>
           <h3
-            className={`mt-1.5 font-display font-semibold leading-snug text-[#F4F2EC] ${
+            className={`mt-1.5 font-display font-semibold leading-snug text-[var(--acc-text)] ${
               compact ? 'text-[15px]' : 'text-lg'
             }`}
           >
             <button
               type="button"
               onClick={() => onInspect(product)}
-              className="cursor-pointer text-left transition-colors hover:text-[#34D399] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+              className="cursor-pointer text-left transition-colors hover:text-[var(--acc-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)]"
             >
               {product.name}
             </button>
           </h3>
           <p
-            className={`mt-1.5 text-[#A9B4B0] leading-relaxed ${
+            className={`mt-1.5 leading-relaxed text-[var(--acc-muted)] ${
               compact ? 'line-clamp-2 text-xs' : 'text-sm'
             }`}
           >
@@ -120,8 +120,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </p>
         </div>
 
-        <div className="mt-4 flex min-w-0 flex-col gap-2.5 border-t border-[#1E2A27] pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
-          <span className="font-display text-base font-bold tabular-nums whitespace-nowrap shrink-0 text-[#E5B95C]">
+        <div className="mt-4 flex min-w-0 flex-col gap-2.5 border-t border-[var(--acc-border)] pt-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2">
+          <span className="font-display text-base font-bold tabular-nums whitespace-nowrap shrink-0 text-[var(--acc-accent)]">
             {formatInr(product.priceInr)}
           </span>
           <a
@@ -129,7 +129,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             target="_blank"
             rel="noreferrer"
             aria-label={`WhatsApp enquiry for ${product.name}`}
-            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#061A14] whitespace-nowrap shrink-0 transition-colors hover:bg-[#34D399] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399] sm:min-h-9 sm:w-auto sm:py-1.5"
+            className="inline-flex min-h-10 w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--acc-primary)] px-3 py-2 text-xs font-semibold text-[var(--acc-primary-ink)] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)] sm:min-h-9 sm:w-auto sm:py-1.5"
           >
             <MessageCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>{compact ? 'Enquire' : 'WhatsApp Enquiry'}</span>

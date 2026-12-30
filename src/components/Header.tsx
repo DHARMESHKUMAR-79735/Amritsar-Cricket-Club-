@@ -16,42 +16,43 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
   };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#1E2926] bg-[#0B1110]/95 backdrop-blur-md">
+    <header
+      style={{ backgroundColor: 'var(--acc-header-bg)' }}
+      className="sticky top-0 z-30 border-b border-[var(--acc-border)] backdrop-blur-md transition-colors duration-300"
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 md:gap-8 md:py-3.5 lg:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
         <a
           href="#top"
-          className="min-w-0 truncate font-display text-[15px] font-bold tracking-tight text-[#F4F2EC] whitespace-nowrap sm:text-lg md:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+          className="min-w-0 truncate font-display text-[15px] font-bold tracking-tight text-[var(--acc-text)] whitespace-nowrap sm:text-lg md:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)]"
         >
           {SHOP.name}
         </a>
 
-        {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 text-sm font-medium text-[#B8C2BE] md:flex"
+          className="hidden items-center gap-7 text-sm font-medium text-[var(--acc-muted)] md:flex"
         >
           <a
             href="#top-picks"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[var(--acc-text)]"
           >
             Top Picks
           </a>
           <a
             href="#catalog"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[var(--acc-text)]"
           >
             Equipment
           </a>
           <a
             href="#gallery"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[var(--acc-text)]"
           >
             Gallery
           </a>
           <a
             href="#reviews"
-            className="whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F2EC]"
+            className="whitespace-nowrap shrink-0 transition-colors hover:text-[var(--acc-text)]"
           >
             Reviews
           </a>
@@ -59,19 +60,18 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
             type="button"
             onClick={onToggleAdmin}
             aria-expanded={adminOpen}
-            className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[#E5B95C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B95C] ${
-              adminOpen ? 'text-[#E5B95C]' : 'text-[#B8C2BE]'
+            className={`whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-[var(--acc-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-accent)] ${
+              adminOpen ? 'text-[var(--acc-accent)]' : 'text-[var(--acc-muted)]'
             }`}
           >
             {adminOpen ? 'Close Admin' : 'Admin'}
           </button>
         </nav>
 
-        {/* Zone 3: Single primary action */}
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
           <a
             href={SHOP.telHref}
-            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#10B981] px-3 py-2 text-xs font-semibold text-[#061A14] whitespace-nowrap transition-colors hover:bg-[#34D399] sm:gap-2 sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34D399]"
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--acc-primary)] px-3 py-2 text-xs font-semibold text-[var(--acc-primary-ink)] whitespace-nowrap transition-opacity hover:opacity-90 sm:gap-2 sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)]"
           >
             <Phone className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Call Store</span>
@@ -82,7 +82,7 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#24322E] text-[#D6DBD8] md:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--acc-border-hover)] text-[var(--acc-text)] md:hidden"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -96,62 +96,31 @@ export const Header: React.FC<HeaderProps> = ({ adminOpen, onToggleAdmin }) => {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-[#1E2926] bg-[#0F1615] px-4 py-3 md:hidden"
+          className="border-t border-[var(--acc-border)] bg-[var(--acc-card-alt)] px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
-            <a
-              href="#top-picks"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Top Picks
-            </a>
-            <a
-              href="#catalog"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Equipment
-            </a>
-            <a
-              href="#offers"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Special Offers
-            </a>
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              About Club
-            </a>
-            <a
-              href="#gallery"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Photo Gallery
-            </a>
-            <a
-              href="#reviews"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Reviews
-            </a>
-            <a
-              href="#visit"
-              onClick={() => setMobileMenuOpen(false)}
-              className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#D6DBD8] hover:bg-[#16201E]"
-            >
-              Visit Shop
-            </a>
+            {[
+              { href: '#top-picks', label: 'Top Picks' },
+              { href: '#catalog', label: 'Equipment' },
+              { href: '#offers', label: 'Special Offers' },
+              { href: '#about', label: 'About Club' },
+              { href: '#gallery', label: 'Photo Gallery' },
+              { href: '#reviews', label: 'Reviews' },
+              { href: '#visit', label: 'Visit Shop' },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[var(--acc-text)] hover:bg-[var(--acc-card)]"
+              >
+                {link.label}
+              </a>
+            ))}
             <button
               type="button"
               onClick={handleAdminClick}
-              className="flex min-h-11 items-center rounded-lg px-3 text-left text-sm font-medium text-[#E5B95C] hover:bg-[#16201E]"
+              className="flex min-h-11 items-center rounded-lg px-3 text-left text-sm font-medium text-[var(--acc-accent)] hover:bg-[var(--acc-card)]"
             >
               {adminOpen ? 'Close Admin' : 'Admin Dashboard'}
             </button>

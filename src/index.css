@@ -5,16 +5,40 @@
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
+:root {
+  --acc-bg: #07130e;
+  --acc-card: #0d2018;
+  --acc-card-alt: #091812;
+  --acc-header-bg: rgba(7, 19, 14, 0.94);
+  --acc-border: #1c352a;
+  --acc-border-hover: #2b5241;
+  --acc-primary: #10b981;
+  --acc-primary-ink: #052218;
+  --acc-accent: #f5b942;
+  --acc-accent-ink: #171204;
+  --acc-text: #f3f7f4;
+  --acc-muted: #a2b7ac;
+  --acc-subtle: #789284;
+  --acc-font-display: "Inter", system-ui, sans-serif;
+  --acc-font-sans: "Inter", system-ui, sans-serif;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    background-color: #0b1110;
-    color: #f4f2ec;
+    font-family: var(--acc-font-sans);
+    background-color: var(--acc-bg);
+    color: var(--acc-text);
+  }
+
+  body {
+    font-family: var(--acc-font-sans);
+    background-color: var(--acc-bg);
+    color: var(--acc-text);
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+    font-family: var(--acc-font-display);
   }
 }
 

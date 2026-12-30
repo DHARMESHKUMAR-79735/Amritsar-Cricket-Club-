@@ -2,6 +2,9 @@ import type { HeroBanner, Product, SiteContent } from '../types/store';
 
 export const STORAGE_KEY = 'acc_storefront_v1';
 export const CONTENT_STORAGE_KEY = 'acc_storefront_content_v1';
+export const APPEARANCE_STORAGE_KEY = 'acc_appearance_v1';
+export const REVIEWS_STORAGE_KEY = 'acc_reviews_v1';
+export const VISITS_STORAGE_KEY = 'acc_visits_v3';
 export const MAX_TOP_5 = 5;
 export const DEFAULT_ADMIN_PIN = '1313';
 export const MAX_UPLOAD_BYTES = 1_500_000;
@@ -22,6 +25,8 @@ export const SHOP = {
     'https://www.google.com/maps/dir/?api=1&destination=13+Grand+Trunk+Rd+Maqbool+Pura+Amritsar+Punjab+143006',
   mapsEmbed:
     'https://www.google.com/maps?q=13+Grand+Trunk+Rd+Maqbool+Pura+Amritsar+Punjab+143006&output=embed',
+  reviewUrl:
+    'https://search.google.com/local/writereview?placeid=ChIJ6bDeJdB9GTkRG537uSg6L8E',
   instagramHandle: '@amritsar_cricket_club',
   instagramUrl: 'https://www.instagram.com/amritsar_cricket_club?fqnt=enJ6OGZseDZya3Jk',
 } as const;

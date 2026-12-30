@@ -30,19 +30,19 @@ export const PhotoGallery: React.FC = () => {
 
   return (
     <section id="gallery" aria-labelledby="gallery-heading" className="scroll-mt-20">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-[#1E2926] pb-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-2 border-b border-[var(--acc-border)] pb-4">
         <div>
           <h2
             id="gallery-heading"
-            className="font-display text-2xl font-bold text-[#F4F2EC] sm:text-3xl"
+            className="font-display text-2xl font-bold text-[var(--acc-text)] sm:text-3xl"
           >
             Pro Shop Gallery
           </h2>
-          <p className="mt-1 text-sm text-[#9AA6A2]">
+          <p className="mt-1 text-sm text-[var(--acc-muted)]">
             Tap any photo to inspect gear up close
           </p>
         </div>
-        <span className="text-xs font-medium tabular-nums text-[#E5B95C]">
+        <span className="text-xs font-medium tabular-nums text-[var(--acc-accent)]">
           {GALLERY_PHOTOS.length} studio shots
         </span>
       </div>
@@ -53,16 +53,16 @@ export const PhotoGallery: React.FC = () => {
             key={photo.id}
             type="button"
             onClick={() => setActiveIndex(index)}
-            className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-[#22302C] bg-[#0F1615] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+            className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-xl border border-[var(--acc-border)] bg-[var(--acc-card-alt)] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc-primary)]"
           >
             <SafeImage
               src={photo.src}
               alt={photo.title}
               className="transition-transform duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#080D0C]/92 via-[#080D0C]/55 to-transparent p-4 pt-10">
-              <p className="text-[11px] font-medium text-[#E5B95C]">{photo.category}</p>
-              <p className="mt-0.5 font-display text-base font-bold text-[#F4F2EC]">
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-4 pt-10">
+              <p className="text-[11px] font-medium text-[#f5b942]">{photo.category}</p>
+              <p className="mt-0.5 font-display text-base font-bold text-white">
                 {photo.title}
               </p>
             </div>
@@ -79,19 +79,19 @@ export const PhotoGallery: React.FC = () => {
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[#263530] bg-[#111917]"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[var(--acc-border-hover)] bg-[var(--acc-card)] text-[var(--acc-text)]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
               aria-label="Close gallery viewer"
-              className="absolute top-3 right-3 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#2A3B36] bg-[#0B1110]/85 text-[#F4F2EC] hover:border-[#34D399]"
+              className="absolute top-3 right-3 z-20 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-black/75 text-white hover:border-[var(--acc-primary)]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <div className="relative aspect-[4/3] w-full bg-[#0B1110]">
+            <div className="relative aspect-[4/3] w-full bg-black">
               <SafeImage src={activePhoto.src} alt={activePhoto.title} />
               <button
                 type="button"
@@ -99,7 +99,7 @@ export const PhotoGallery: React.FC = () => {
                   setActiveIndex(prevSlideIndex(activeIndex, GALLERY_PHOTOS.length))
                 }
                 aria-label="Previous photo"
-                className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-[#0B1110]/85 text-[#F4F2EC] hover:bg-[#16221F]"
+                className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-black/75 text-white hover:bg-black/90"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -109,7 +109,7 @@ export const PhotoGallery: React.FC = () => {
                   setActiveIndex(nextSlideIndex(activeIndex, GALLERY_PHOTOS.length))
                 }
                 aria-label="Next photo"
-                className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-[#0B1110]/85 text-[#F4F2EC] hover:bg-[#16221F]"
+                className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg bg-black/75 text-white hover:bg-black/90"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -117,13 +117,13 @@ export const PhotoGallery: React.FC = () => {
 
             <div className="flex flex-wrap items-center justify-between gap-2 p-5">
               <div>
-                <p className="text-xs font-medium text-[#E5B95C]">{activePhoto.category}</p>
-                <h3 className="mt-0.5 font-display text-lg font-bold text-[#F4F2EC]">
+                <p className="text-xs font-medium text-[var(--acc-accent)]">{activePhoto.category}</p>
+                <h3 className="mt-0.5 font-display text-lg font-bold text-[var(--acc-text)]">
                   {activePhoto.title}
                 </h3>
-                <p className="mt-1 text-sm text-[#A9B4B0]">{activePhoto.caption}</p>
+                <p className="mt-1 text-sm text-[var(--acc-muted)]">{activePhoto.caption}</p>
               </div>
-              <span className="text-xs tabular-nums text-[#8A9894]">
+              <span className="text-xs tabular-nums text-[var(--acc-subtle)]">
                 {activeIndex + 1} / {GALLERY_PHOTOS.length}
               </span>
             </div>
