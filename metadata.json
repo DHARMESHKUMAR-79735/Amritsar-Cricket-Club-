@@ -1,0 +1,6 @@
+{
+  "name": "Amritsar Cricket Club",
+  "description": "Cricket equipment storefront and admin catalog for Amritsar Cricket Club in Maqbool Pura, Amritsar, Punjab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
